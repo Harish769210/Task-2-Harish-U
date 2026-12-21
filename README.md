@@ -1,99 +1,66 @@
-# SpendWise Backend API
+# SpendWise – Expense Tracker Backend
 
-A beginner-friendly REST API for personal expense tracking and equal bill splitting, built with Node.js, Express and MySQL.
+SpendWise is a backend development project designed to support a personal expense tracking and expense-sharing application. It provides APIs to manage expenses, store data in a MySQL database and handle shared expense calculations.
+
+## Project Overview
+
+The main objective of SpendWise is to simplify personal expense management and make splitting expenses between friends easier through backend API functionality.
+
+## Technologies Used
+
+- Node.js
+- Express.js
+- MySQL
+- JavaScript
+- REST API
+- Postman
 
 ## Features
-- Create, view, update and delete personal expenses.
-- Create groups with members.
-- Add shared expenses and split them equally between group members.
-- View group members and shared expenses.
-- Calculate each member's net balance (paid minus share).
-- Basic input validation and JSON responses.
 
-## Requirements
-- Node.js and npm
-- MySQL Server 8.0+
-- MySQL Workbench (recommended)
-- Postman (for API testing)
+- Add new expenses.
+- Retrieve stored expenses.
+- Update existing expense details.
+- Delete expenses.
+- Organise expenses by category.
+- Manage shared expenses and groups.
+- Calculate expense splits and balances.
+- Validate incoming user data.
 
-## Setup
+## Project Structure
 
-1. Open this folder in VS Code.
+- `server.js` – Express server and API routes.
+- `db.js` – MySQL database connection.
+- `schema.sql` – Database and table creation.
+- `package.json` – Project dependencies and scripts.
+- `.env.example` – Environment configuration template.
+- `.gitignore` – Excludes sensitive files and dependencies.
+
+## Installation and Setup
+
+1. Clone this repository.
 2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Open `schema.sql` in MySQL Workbench and execute the complete script. It creates the `spendwise_db` database and required tables.
-4. Copy `.env.example` to a new file named `.env`.
-5. Add your local MySQL credentials to `.env`. Do not commit `.env` to GitHub.
-6. Start the backend:
-   ```bash
-   npm run dev
-   ```
-7. Visit `http://localhost:5000/api/health`. A successful response confirms the API and database connection.
 
-## API endpoints
+   `npm install`
 
-Base URL: `http://localhost:5000`
+3. Create the database using `schema.sql` in MySQL Workbench.
+4. Create a `.env` file using `.env.example` as a reference.
+5. Configure your MySQL database credentials.
+6. Start the development server:
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API welcome message |
-| GET | `/api/health` | Check API and database |
-| GET | `/api/expenses` | List personal expenses |
-| GET | `/api/expenses/:id` | Get one expense |
-| POST | `/api/expenses` | Add an expense |
-| PUT | `/api/expenses/:id` | Update an expense |
-| DELETE | `/api/expenses/:id` | Delete an expense |
-| POST | `/api/groups` | Create a group and members |
-| GET | `/api/groups` | List groups and members |
-| GET | `/api/groups/:id` | Get one group, members and shared expenses |
-| POST | `/api/groups/:id/expenses` | Add and equally split a shared expense |
-| GET | `/api/groups/:id/balances` | Get member balances |
+   `npm run dev`
 
-## Example requests
+## Local Server
 
-### Add a personal expense
-`POST /api/expenses` with Body → raw → JSON:
-```json
-{
-  "title": "Lunch",
-  "amount": 250,
-  "category": "Food",
-  "date": "2026-12-21"
-}
-```
+`http://localhost:5000`
 
-### Create a group
-`POST /api/groups`:
-```json
-{
-  "name": "Weekend Trip",
-  "members": ["Harish", "Arun", "Kavi"]
-}
-```
+## API Testing
 
-Use the returned group ID and member IDs in the shared-expense request. Member IDs can be obtained from `GET /api/groups`.
+The backend APIs can be tested using Postman.
 
-### Add a shared expense
-`POST /api/groups/1/expenses`:
-```json
-{
-  "title": "Dinner",
-  "amount": 900,
-  "paidByMemberId": 1,
-  "date": "2026-12-21"
-}
-```
+## Learning Outcomes
 
-The backend divides the amount equally among all members in that group. Any rounding remainder is assigned to the final member so the shares add up to the total.
+This project provides practical experience in backend development, REST API creation, database connectivity, server-side programming and data validation.
 
-### View balances
-`GET /api/groups/1/balances`
+## Developer
 
-A positive balance means the member paid more than their share and should receive money. A negative balance means they owe money.
-
-## Important notes
-- This project is a learning/demo backend. It does not yet include user authentication, authorization, payment processing or production deployment.
-- The shared-expense feature splits costs equally among all group members.
-- Keep `.env` private. Commit `.env.example`, never `.env`.
+Developed as part of a Full Stack Development internship project at DecodeLabs.
